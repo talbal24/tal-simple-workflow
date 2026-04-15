@@ -1,0 +1,17 @@
+environments:
+  vpc:
+    name: 'VPC Infrastructure'
+    templateName: 'demo-vpc'
+  
+  database:
+    name: 'Database'
+    templateName: 'demo-database'
+    needs:
+      - vpc
+  
+  services:
+    name: 'Services'
+    templateName: 'demo-services'
+    needs:
+      - vpc
+      - database
